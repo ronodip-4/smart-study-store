@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172345">
+<title>Smart Study Store</title>
+<style>
+:root{--ink:#202842;--navy:#172345;--blue:#5268e8;--bg:#f6f7fc;--muted:#69738b;--line:#e5e8f1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#172345,#354b91);color:#fff;padding:18px 16px 38px}
+nav,.container{max-width:1050px;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;font-size:20px}.navlinks{display:flex;gap:14px;flex-wrap:wrap}.navlinks a{color:#e7ebff;text-decoration:none;font-size:13px}
+.hero{max-width:1050px;margin:34px auto 0;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}
+.kicker{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:6px 11px;font-size:12px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.13;margin:14px 0}.hero p{color:#e0e6ff;line-height:1.7;max-width:580px}
+.heroart{border:1px solid #ffffff35;background:#ffffff13;border-radius:24px;padding:28px;text-align:center}.heroart .big{font-size:76px}.heroart b{display:block;font-size:19px;margin-top:8px}
+.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.light{background:white;color:#283b8f}.btn.outline{background:#eef0ff;color:#3447b5}
+.container{padding:28px 16px 46px}.sectiontop{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+h2{margin:0;font-size:24px}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 18px}.toolbar input,.toolbar select,.field{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;font:inherit;color:var(--ink)}
+.toolbar input{flex:1;min-width:150px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 8px 24px #1723450b}
+.art{height:125px;background:#f0f2ff;border-radius:13px;display:grid;place-items:center;font-size:51px;margin-bottom:13px}
+.card h3{margin:0 0 5px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55;min-height:40px}
+.pricebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}.price{font-weight:850;font-size:19px}
+.panel{margin-top:22px;background:white;border:1px solid var(--line);border-radius:18px;padding:19px}.panel h2{font-size:20px;margin-bottom:8px}.panel p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.step{background:#f5f6ff;border-radius:13px;padding:13px;font-size:13px;line-height:1.55}.step b{display:block;margin-bottom:4px}
+.admin{display:none;margin-top:18px}.admin.show{display:block}.admin form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin form textarea{grid-column:1/-1;min-height:70px}.admin .wide{grid-column:1/-1}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px 16px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.heroart{display:none}.products{grid-template-columns:1fr}.card{display:grid;grid-template-columns:85px 1fr;gap:0 12px}.art{height:85px;grid-row:span 3;margin:0}.card p{min-height:0}.pricebar{grid-column:2}.steps{grid-template-columns:1fr}.admin form{grid-template-columns:1fr}.admin form>*{grid-column:1/-1}.sectiontop{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">📚 Smart Study Store</div><div class="navlinks"><a href="#products">পণ্য</a><a href="#how">অর্ডার</a><a href="#contact">যোগাযোগ</a></div></nav>
+<section class="hero">
+<div><span class="kicker">Digital learning products</span><h1>পড়াশোনা হোক আরও গুছিয়ে।</h1>
+<p>Study planner, learning flashcards ও creative digital products—সহজে খুঁজে নাও, পছন্দের পণ্য অর্ডার করো।</p>
+<a class="btn light" href="#products">পণ্য দেখো ↓</a></div>
+<div class="heroart"><div class="big">🗓️📖✨</div><b>Plan • Learn • Grow</b><span class="small" style="color:#e0e6ff">ছোট ছোট পদক্ষেপে ভালো অভ্যাস</span></div>
+</section></header>
+<main class="container">
+<section id="products">
+<div class="sectiontop"><div><h2>আমাদের পণ্য</h2><div class="sub">নমুনা পণ্য। বিক্রির আগে নিজের তৈরি ফাইল ও সঠিক দাম বসাও।</div></div><span class="small" id="count"></span></div>
+<div class="toolbar"><input id="search" placeholder="পণ্য খুঁজুন..." aria-label="পণ্য খুঁজুন"><select id="category" aria-label="ক্যাটাগরি"><option value="all">সব পণ্য</option><option value="study">Study</option><option value="art">Creative</option></select></div>
+<div class="products" id="productsGrid"></div>
+</section>
+<section class="panel" id="how"><h2>অর্ডার কীভাবে হবে?</h2><p>১) পণ্য বেছে অর্ডার বাটনে চাপ দাও। ২) WhatsApp-এ অর্ডারের খসড়া মেসেজ খুলবে। ৩) অভিভাবক অর্ডার, মূল্য ও পেমেন্টের নিয়ম নিশ্চিত করবেন। পেমেন্ট যাচাইয়ের পরেই ফাইল পাঠানো হবে।</p>
+<div class="steps"><div class="step"><b>📦 ডিজিটাল পণ্য</b>PDF বা image file হিসেবে ডেলিভারি।</div><div class="step"><b>💬 অর্ডার</b>WhatsApp-এ পণ্যের নামসহ মেসেজ।</div><div class="step"><b>🔒 নিরাপদ পেমেন্ট</b>অভিভাবক-পরিচালিত পেমেন্ট; OTP কখনো শেয়ার নয়।</div></div></section>
+<section class="panel" id="contact"><h2>যোগাযোগ</h2><p>অর্ডার ও প্রশ্নের জন্য অভিভাবকের পরিচালিত যোগাযোগ মাধ্যম ব্যবহার করো। ওয়েবসাইটে ব্যক্তিগত ফোন নম্বর, বাড়ির ঠিকানা, স্কুল বা ব্যক্তিগত তথ্য প্রকাশ কোরো না।</p></section>
+<section class="panel"><div class="sectiontop"><div><h2>Store Manager (Demo)</h2><div class="sub">এই ডিভাইসে পণ্য যোগ/মুছতে পারবে। এটি অনলাইন সার্ভারে সিঙ্ক হয় না।</div></div><button class="btn outline" id="toggleAdmin">Manager খুলুন</button></div>
+<div class="admin" id="admin">
+<form id="addForm">
+<input class="field" id="pname" placeholder="পণ্যের নাম" required>
+<input class="field" id="pprice" type="number" min="1" placeholder="দাম (₹)" required>
+<select class="field" id="pcat"><option value="study">Study</option><option value="art">Creative</option></select>
+<input class="field" id="pemoji" maxlength="4" placeholder="ইমোজি (যেমন 📘)">
+<textarea class="field wide" id="pdesc" placeholder="পণ্যের বিবরণ" required></textarea>
+<button class="btn wide" type="submit">এই ডিভাইসে পণ্য যোগ করো</button>
+</form>
+<p class="small" style="margin-top:10px">সতর্কতা: ব্রাউজারের local storage-এ থাকে। অন্য ক্রেতারা এই পণ্য দেখতে পাবে না। সবার জন্য পণ্য আপডেট করতে হলে ওয়েবসাইটের মূল product list সম্পাদনা করে আবার publish করতে হবে।</p>
+</div></section>
+</main>
+<footer>© 2026 Smart Study Store · Demo storefront · Products and prices are examples.</footer>
+<script>
+/* Replace with a guardian-approved WhatsApp number before publishing.
+   Format: country code + number, digits only, e.g. 919876543210 */
+const STORE_WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const defaults=[
+{id:1,name:"Study Planner PDF",price:39,cat:"study",emoji:"🗓️",desc:"দৈনিক রুটিন, সাপ্তাহিক লক্ষ্য ও পড়ার ট্র্যাকার।"},
+{id:2,name:"Learning Flashcards",price:29,cat:"study",emoji:"🧠",desc:"শব্দভান্ডার ও সাধারণ জ্ঞান অনুশীলনের কার্ড।"},
+{id:3,name:"Mobile Wallpaper Pack",price:39,cat:"art",emoji:"🌄",desc:"মোবাইলের জন্য নিজস্ব ডিজাইনের ওয়ালপেপার সেট।"}
+];
+let items=[...defaults];
+const grid=document.getElementById("productsGrid");
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const c=document.getElementById("category").value;
+ const shown=items.filter(x=>(c==="all"||x.cat===c)&&(x.name+" "+x.desc).toLowerCase().includes(q));
+ document.getElementById("count").textContent=shown.length+"টি পণ্য";
+ grid.innerHTML=shown.map(x=>`<article class="card"><div class="art">${safe(x.emoji||"📦")}</div><h3>${safe(x.name)}</h3><p>${safe(x.desc)}</p><div class="pricebar"><span class="price">₹${Number(x.price)}</span><button class="btn" onclick="order(${x.id})">অর্ডার</button></div></article>`).join("")||'<p class="small">কোনো পণ্য পাওয়া যায়নি।</p>';
+}
+function safe(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function order(id){
+ const p=items.find(x=>x.id===id);if(!p)return;
+ if(STORE_WHATSAPP_NUMBER.includes("X")){alert("অর্ডার চালু করতে অভিভাবকের অনুমোদিত WhatsApp নম্বর বসাতে হবে।");return;}
+ const msg=`নমস্কার, আমি ${p.name} অর্ডার করতে চাই। দেখানো দাম ₹${p.price}। অনুগ্রহ করে বিস্তারিত জানান।`;
+ window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("category").addEventListener("change",render);
+document.getElementById("toggleAdmin").addEventListener("click",()=>document.getElementById("admin").classList.toggle("show"));
+document.getElementById("addForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ items.push({id:Date.now(),name:document.getElementById("pname").value.trim(),price:Number(document.getElementById("pprice").value),cat:document.getElementById("pcat").value,emoji:document.getElementById("pemoji").value||"📦",desc:document.getElementById("pdesc").value.trim()});
+ render();e.target.reset();alert("এই ডিভাইসে পণ্য যোগ হয়েছে। এটি অনলাইনে অন্যদের কাছে প্রকাশ হয়নি।");
+});
+render();
+</script>
+</body></html>
